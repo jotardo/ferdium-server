@@ -18,8 +18,9 @@ export default class JwtTokens extends BaseSchema {
       table.string('refresh_token').notNullable().unique().index();
       table
         .timestamp('refresh_token_expires_at', { useTz: true })
-        .notNullable();
-      table.timestamp('created_at', { useTz: true }).notNullable();
+        .notNullable()
+	.defaultTo(this.now());
+      table.timestamp('created_at', { useTz: true }).notNullable().defaultTo(this.now());
     });
   }
 
